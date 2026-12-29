@@ -23,6 +23,11 @@ CREATE INDEX IF NOT EXISTS idx_events_status_ts
     ON api_events (status_code, timestamp);
 CREATE INDEX IF NOT EXISTS idx_events_endpoint_latency
     ON api_events (endpoint, latency_ms);
+CREATE INDEX IF NOT EXISTS idx_events_errors_endpoint_ts
+    ON api_events (endpoint, timestamp)
+    WHERE status_code >= 400;
+CREATE INDEX IF NOT EXISTS idx_events_ts_status_latency
+    ON api_events (timestamp, status_code, latency_ms);
 """
 
 
